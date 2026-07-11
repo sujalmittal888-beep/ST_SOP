@@ -1,0 +1,29 @@
+{
+  "workflow_id": "WF_003",
+  "status": "INVALID",
+  "tasks": [
+    {
+      "task_id": "T_1",
+      "action": "pick",
+      "object": "PART_002",
+      "object_type": "RawPart",
+      "source": "RACK_RAW_1",
+      "resource": "ROBOT_ARM_1",
+      "resource_type": "RobotArm",
+      "predecessors": [],
+      "result": { "object_state": "HELD" }
+    },
+    {
+      "task_id": "T_2",
+      "action": "transport",
+      "object": "PART_002",
+      "object_type": "RawPart",
+      "source": "RACK_RAW_1",
+      "destination": "INSPECTION_CELL_1",
+      "resource": "AMR1",
+      "resource_type": "AMR",
+      "predecessors": ["T_1"],
+      "result": { "object_state": "TRANSPORTED" }
+    }
+  ]
+}

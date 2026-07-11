@@ -1,0 +1,131 @@
+{
+  "workflow_id": "WF_001",
+  "status": "VALID",
+  "tasks": [
+    {
+      "task_id": "T_1",
+      "action": "pick",
+      "object": "PART_001",
+      "object_type": "RawPart",
+      "source": "RACK_RAW_1",
+      "resource": "ROBOT_ARM_1",
+      "resource_type": "RobotArm",
+      "predecessors": [],
+      "result": {
+        "object_state": "HELD"
+      }
+    },
+    {
+      "task_id": "T_2",
+      "action": "transport",
+      "object": "PART_001",
+      "object_type": "RawPart",
+      "source": "RACK_RAW_1",
+      "destination": "CNC_CELL_1",
+      "resource": "AMR1",
+      "resource_type": "AMR",
+      "predecessors": [
+        "T_1"
+      ],
+      "result": {
+        "object_state": "TRANSPORTED"
+      }
+    },
+    {
+      "task_id": "T_3",
+      "action": "load",
+      "object": "PART_001",
+      "object_type": "RawPart",
+      "source": "BUFFER1",
+      "destination": "CNC_CELL_1",
+      "resource": "ROBOT_ARM_1",
+      "resource_type": "RobotArm",
+      "predecessors": [
+        "T_2"
+      ],
+      "result": {
+        "object_state": "LOADED"
+      }
+    },
+    {
+      "task_id": "T_4",
+      "action": "process",
+      "object": "PART_001",
+      "object_type": "RawPart",
+      "resource": "CNC_MACHINE_1",
+      "resource_type": "CNCMachine",
+      "predecessors": [
+        "T_3"
+      ],
+      "result": {
+        "object_state": "PROCESSED"
+      }
+    },
+    {
+      "task_id": "T_5",
+      "action": "unload",
+      "object": "PART_001",
+      "object_type": "MachinedPart",
+      "source": "CNC_CELL_1",
+      "destination": "BUFFER1",
+      "resource": "ROBOT_ARM_1",
+      "resource_type": "RobotArm",
+      "predecessors": [
+        "T_4"
+      ],
+      "result": {
+        "object_state": "UNLOADED"
+      }
+    },
+    {
+      "task_id": "T_6",
+      "action": "transport",
+      "object": "PART_001",
+      "object_type": "MachinedPart",
+      "source": "BUFFER1",
+      "destination": "CNC_CELL_1",
+      "resource": "AMR1",
+      "resource_type": "AMR",
+      "predecessors": [
+        "T_5"
+      ],
+      "result": {
+        "object_state": "TRANSPORTED"
+      }
+    },
+    {
+      "task_id": "T_7",
+      "action": "transport",
+      "object": "PART_001",
+      "object_type": "MachinedPart",
+      "source": "CNC_CELL_1",
+      "destination": "INSPECTION_CELL_1",
+      "resource": "AMR1",
+      "resource_type": "AMR",
+      "predecessors": [
+        "T_6"
+      ],
+      "result": {
+        "object_state": "TRANSPORTED"
+      }
+    },
+    {
+      "task_id": "T_8",
+      "action": "inspect",
+      "object": "PART_001",
+      "object_type": "MachinedPart",
+      "resource": "INSPECTION_RIG_1",
+      "resource_type": "InspectionStation",
+      "condition": {
+        "type": "inspection_result",
+        "value": "PASS"
+      },
+      "predecessors": [
+        "T_7"
+      ],
+      "result": {
+        "object_state": "INSPECTED"
+      }
+    }
+  ]
+}

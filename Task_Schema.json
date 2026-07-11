@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_schema.json",
+  "title": "Task Schema",
+  "description": "Validation schema for a single symbolic manufacturing task.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "TaskID": {
+      "type": "string",
+      "pattern": "^T_?[0-9]+(_[0-9]+)?$"
+    },
+    "ObjectID": {
+      "type": "string",
+      "pattern": "^PART_[0-9]{3}$"
+    },
+    "Action": {
+      "type": "string",
+      "enum": [
+        "pick",
+        "place",
+        "transport",
+        "load",
+        "process",
+        "unload",
+        "inspect",
+        "assemble",
+        "wait"
+      ]
+    },
+    "ObjectType": {
+      "type": "string",
+      "enum": [
+        "RawPart",
+        "MachinedPart",
+        "InspectedPart",
+        "FinishedPart",
+        "RejectedPart",
+        "Assembly"
+      ]
+    },
+    "LocationID": {
+      "type": "string",
+      "enum": [
+        "RACK_RAW_1",
+        "BUFFER1",
+        "CNC_CELL_1",
+        "INSPECTION_CELL_1",
+        "OUTPUT1",
+        "REJECT1",
+        "ASSEMBLY_CELL_1"
+      ]
+    },
+    "ResourceID": {
+      "type": "string",
+      "enum": [
+        "ROBOT_ARM_1",
+        "ROBOT_ARM_2",
+        "AMR1",
+        "AMR2",
+        "CNC_MACHINE_1",
+        "INSPECTION_RIG_1"
+      ]
+    },
+    "ResourceType": {
+      "type": "string",
+      "enum": [
+        "RobotArm",
+        "AMR",
+        "CNCMachine",
+        "InspectionStation"
+      ]
+    },
+    "Condition": {
+      "type": ["object", "null"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "inspection_result"
+        },
+        "value": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "REWORK"
+          ]
+        }
+      },
+      "required": ["type", "value"],
+      "additionalProperties": false
+    },
+    "Result": {
+      "type": ["object", "null"],
+      "properties": {
+        "object_state": {
+          "type": "string",
+          "enum": [
+            "IDLE",
+            "HELD",
+            "PLACED",
+            "TRANSPORTED",
+            "LOADED",
+            "PROCESSED",
+            "UNLOADED",
+            "INSPECTED",
+            "ASSEMBLED",
+            "WAITING"
+          ]
+        }
+      },
+      "required": ["object_state"],
+      "additionalProperties": false
+    },
+    "Metadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "priority": {
+          "type": "number",
+          "minimum": 1
+        },
+        "generated_by": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": ["generated_by"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "task_id": {
+      "$ref": "#/$defs/TaskID"
+    },
+    "action": {
+      "$ref": "#/$defs/Action"
+    },
+    "object": {
+      "$ref": "#/$defs/ObjectID",
+      "description": "Specific instance ID (e.g., PART_001)"
+    },
+    "object_type": {
+      "$ref": "#/$defs/ObjectType"
+    },
+    "source": {
+      "anyOf": [
+        { "$ref": "#/$defs/LocationID" },
+        { "type": "null" }
+      ]
+    },
+    "destination": {
+      "anyOf": [
+        { "$ref": "#/$defs/LocationID" },
+        { "type": "null" }
+      ]
+    },
+    "resource": {
+      "anyOf": [
+        { "$ref": "#/$defs/ResourceID" },
+        { "type": "null" }
+      ]
+    },
+    "resource_type": {
+      "anyOf": [
+        { "$ref": "#/$defs/ResourceType" },
+        { "type": "null" }
+      ]
+    },
+    "duration": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0
+    },
+    "condition": {
+      "$ref": "#/$defs/Condition"
+    },
+    "result": {
+      "$ref": "#/$defs/Result"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "predecessors": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/TaskID"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "action",
+    "object",
+    "object_type",
+    "predecessors"
+  ],
+  "allOf": [
+    {
+      "if": { "properties": { "action": { "const": "transport" } } },
+      "then": {
+        "properties": { "resource_type": { "const": "AMR" } },
+        "required": ["source", "destination", "resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "process" } } },
+      "then": {
+        "properties": { 
+          "resource_type": { "const": "CNCMachine" } 
+        },
+        "required": ["resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "pick" } } },
+      "then": {
+        "properties": { "resource_type": { "const": "RobotArm" } },
+        "required": ["source", "resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "place" } } },
+      "then": {
+        "properties": { "resource_type": { "const": "RobotArm" } },
+        "required": ["destination", "resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "load" } } },
+      "then": {
+        "properties": { 
+          "resource_type": { "const": "RobotArm" }
+        },
+        "required": ["source", "destination", "resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "unload" } } },
+      "then": {
+        "properties": { 
+          "resource_type": { "const": "RobotArm" }
+        },
+        "required": ["source", "destination", "resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "inspect" } } },
+      "then": {
+        "properties": { 
+          "resource_type": { "const": "InspectionStation" } 
+        },
+        "required": ["resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "assemble" } } },
+      "then": {
+        "properties": { "resource_type": { "const": "RobotArm" } },
+        "required": ["resource", "resource_type"]
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "wait" } } },
+      "then": {
+        "properties": { 
+          "source": { "type": "null" },
+          "destination": { "type": "null" },
+          "resource": { "type": "null" },
+          "resource_type": { "type": "null" }
+        },
+        "required": ["duration"]
+      }
+    }
+  ]
+}

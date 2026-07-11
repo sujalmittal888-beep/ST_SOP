@@ -1,0 +1,569 @@
+{
+  "ontology_version": "4.0",
+  "object_types": [
+    {
+      "id": "RawPart",
+      "description": "Incoming workpiece"
+    },
+    {
+      "id": "MachinedPart",
+      "description": "Processed workpiece"
+    },
+    {
+      "id": "InspectedPart",
+      "description": "Inspected workpiece"
+    },
+    {
+      "id": "FinishedPart",
+      "description": "Accepted finished part"
+    },
+    {
+      "id": "RejectedPart",
+      "description": "Scrapped or failed workpiece"
+    },
+    {
+      "id": "Assembly",
+      "description": "Assembly of multiple parts"
+    }
+  ],
+  "object_instances": [
+    {
+      "id": "PART_001",
+      "type": "RawPart",
+      "current_location": "RACK_RAW_1",
+      "state": "IDLE"
+    },
+    {
+      "id": "PART_002",
+      "type": "RawPart",
+      "current_location": "RACK_RAW_1",
+      "state": "IDLE"
+    },
+    {
+      "id": "PART_003",
+      "type": "RawPart",
+      "current_location": "RACK_RAW_1",
+      "state": "IDLE"
+    }
+  ],
+  "location_types": [
+    {
+      "id": "Rack"
+    },
+    {
+      "id": "BufferZone"
+    },
+    {
+      "id": "MachiningCell"
+    },
+    {
+      "id": "QualityControlCell"
+    },
+    {
+      "id": "OutputRack"
+    },
+    {
+      "id": "RejectBin"
+    },
+    {
+      "id": "AssemblyCell"
+    }
+  ],
+  "location_instances": [
+    {
+      "id": "RACK_RAW_1",
+      "type": "Rack",
+      "label": "Raw Material Rack 1",
+      "capacity": 100
+    },
+    {
+      "id": "BUFFER1",
+      "type": "BufferZone",
+      "label": "Buffer Station 1",
+      "capacity": 10
+    },
+    {
+      "id": "CNC_CELL_1",
+      "type": "MachiningCell",
+      "label": "CNC Work Cell 1",
+      "capacity": 1
+    },
+    {
+      "id": "INSPECTION_CELL_1",
+      "type": "QualityControlCell",
+      "label": "Inspection Work Cell 1",
+      "capacity": 1
+    },
+    {
+      "id": "OUTPUT1",
+      "type": "OutputRack",
+      "label": "Output Rack 1",
+      "capacity": 50
+    },
+    {
+      "id": "REJECT1",
+      "type": "RejectBin",
+      "label": "Reject Bin 1",
+      "capacity": 20
+    },
+    {
+      "id": "ASSEMBLY_CELL_1",
+      "type": "AssemblyCell",
+      "label": "Assembly Work Cell 1",
+      "capacity": 5
+    }
+  ],
+  "resource_types": [
+    {
+      "id": "RobotArm"
+    },
+    {
+      "id": "AMR"
+    },
+    {
+      "id": "CNCMachine"
+    },
+    {
+      "id": "InspectionStation"
+    }
+  ],
+  "resource_instances": [
+    {
+      "id": "ROBOT_ARM_1",
+      "type": "RobotArm",
+      "located_at": "BUFFER1",
+      "status": "idle",
+      "capabilities": [
+        "pick",
+        "place",
+        "load",
+        "unload",
+        "assemble"
+      ],
+      "payload_kg": 10,
+      "reach_mm": 1300,
+      "max_gripper_width_mm": 150,
+      "cycle_time_s": 5.5,
+      "mount_type": "fixed"
+    },
+    {
+      "id": "ROBOT_ARM_2",
+      "type": "RobotArm",
+      "located_at": "ASSEMBLY_CELL_1",
+      "status": "idle",
+      "capabilities": [
+        "pick",
+        "place",
+        "load",
+        "unload",
+        "assemble"
+      ],
+      "payload_kg": 8,
+      "reach_mm": 1100,
+      "max_gripper_width_mm": 120,
+      "cycle_time_s": 4.2,
+      "mount_type": "fixed"
+    },
+    {
+      "id": "AMR1",
+      "type": "AMR",
+      "status": "idle",
+      "current_location": "RACK_RAW_1",
+      "capabilities": [
+        "transport"
+      ],
+      "payload_kg": 200,
+      "max_speed_mps": 1.5,
+      "battery_capacity_pct": 100,
+      "navigation_mode": "autonomous"
+    },
+    {
+      "id": "AMR2",
+      "type": "AMR",
+      "status": "charging",
+      "current_location": "BUFFER1",
+      "capabilities": [
+        "transport"
+      ],
+      "payload_kg": 150,
+      "max_speed_mps": 1.2,
+      "battery_capacity_pct": 24,
+      "navigation_mode": "autonomous"
+    },
+    {
+      "id": "CNC_MACHINE_1",
+      "type": "CNCMachine",
+      "located_at": "CNC_CELL_1",
+      "status": "idle",
+      "capabilities": [
+        "process"
+      ],
+      "supported_input": [
+        "RawPart"
+      ],
+      "produced_output": "MachinedPart"
+    },
+    {
+      "id": "INSPECTION_RIG_1",
+      "type": "InspectionStation",
+      "located_at": "INSPECTION_CELL_1",
+      "status": "idle",
+      "capabilities": [
+        "inspect"
+      ],
+      "supported_input": [
+        "MachinedPart"
+      ],
+      "produced_output": "InspectedPart"
+    }
+  ],
+  "action_types": [
+    {
+      "id": "pick"
+    },
+    {
+      "id": "place"
+    },
+    {
+      "id": "transport"
+    },
+    {
+      "id": "load"
+    },
+    {
+      "id": "process"
+    },
+    {
+      "id": "unload"
+    },
+    {
+      "id": "inspect"
+    },
+    {
+      "id": "assemble"
+    },
+    {
+      "id": "wait"
+    }
+  ],
+  "action_constraints": {
+    "pick": {
+      "source": true,
+      "destination": false,
+      "resource": true,
+      "produces_state": "HELD"
+    },
+    "place": {
+      "source": false,
+      "destination": true,
+      "resource": true,
+      "produces_state": "PLACED"
+    },
+    "transport": {
+      "source": true,
+      "destination": true,
+      "resource": true,
+      "produces_state": "TRANSPORTED"
+    },
+    "load": {
+      "source": true,
+      "destination": true,
+      "resource": true,
+      "produces_state": "LOADED"
+    },
+    "process": {
+      "source": false,
+      "destination": false,
+      "resource": true,
+      "produces_state": "PROCESSED"
+    },
+    "unload": {
+      "source": true,
+      "destination": true,
+      "resource": true,
+      "produces_state": "UNLOADED"
+    },
+    "inspect": {
+      "source": false,
+      "destination": false,
+      "resource": true,
+      "produces_state": "INSPECTED"
+    },
+    "assemble": {
+      "source": false,
+      "destination": false,
+      "resource": true,
+      "produces_state": "ASSEMBLED"
+    },
+    "wait": {
+      "source": false,
+      "destination": false,
+      "resource": false,
+      "produces_state": "WAITING"
+    }
+  },
+  "valid_action_sequences": {
+    "standard_machining_flow": [
+      "pick",
+      "transport",
+      "load",
+      "process",
+      "unload"
+    ],
+    "standard_inspection_flow": [
+      "pick",
+      "transport",
+      "load",
+      "inspect",
+      "unload",
+      "place"
+    ]
+  },
+  "action_resource_mapping": {
+    "pick": [
+      "RobotArm"
+    ],
+    "place": [
+      "RobotArm"
+    ],
+    "transport": [
+      "AMR"
+    ],
+    "load": [
+      "RobotArm"
+    ],
+    "process": [
+      "CNCMachine"
+    ],
+    "unload": [
+      "RobotArm"
+    ],
+    "inspect": [
+      "InspectionStation"
+    ],
+    "assemble": [
+      "RobotArm"
+    ],
+    "wait": []
+  },
+  "capability_mapping": {
+    "pick": "pick",
+    "place": "place",
+    "transport": "transport",
+    "load": "load",
+    "process": "process",
+    "unload": "unload",
+    "inspect": "inspect",
+    "assemble": "assemble",
+    "wait": null
+  },
+  "resource_capability_matrix": {
+    "RobotArm": [
+      "pick",
+      "place",
+      "load",
+      "unload",
+      "assemble"
+    ],
+    "AMR": [
+      "transport"
+    ],
+    "CNCMachine": [
+      "process"
+    ],
+    "InspectionStation": [
+      "inspect"
+    ]
+  },
+  "object_action_matrix": {
+    "RawPart": [
+      "pick",
+      "place",
+      "transport",
+      "load",
+      "process",
+      "assemble"
+    ],
+    "MachinedPart": [
+      "pick",
+      "place",
+      "transport",
+      "unload",
+      "inspect",
+      "assemble"
+    ],
+    "InspectedPart": [
+      "pick",
+      "place",
+      "transport"
+    ],
+    "FinishedPart": [
+      "pick",
+      "place",
+      "transport"
+    ],
+    "RejectedPart": [
+      "pick",
+      "place",
+      "transport"
+    ],
+    "Assembly": [
+      "pick",
+      "place",
+      "transport"
+    ]
+  },
+  "location_action_matrix": {
+    "Rack": [
+      "pick",
+      "place",
+      "transport"
+    ],
+    "BufferZone": [
+      "pick",
+      "place",
+      "transport",
+      "load",
+      "unload"
+    ],
+    "MachiningCell": [
+      "load",
+      "process",
+      "unload"
+    ],
+    "QualityControlCell": [
+      "inspect"
+    ],
+    "OutputRack": [
+      "place"
+    ],
+    "RejectBin": [
+      "place"
+    ],
+    "AssemblyCell": [
+      "assemble",
+      "pick",
+      "place"
+    ]
+  },
+  "object_state_transitions": [
+    {
+      "action": "process",
+      "from": "RawPart",
+      "to": "MachinedPart"
+    },
+    {
+      "action": "inspect",
+      "from": "MachinedPart",
+      "to": "InspectedPart"
+    },
+    {
+      "action": "assemble",
+      "from": [
+        "RawPart",
+        "MachinedPart"
+      ],
+      "to": "Assembly"
+    }
+  ],
+  "allowed_location_transitions": {
+    "RACK_RAW_1": [
+      "BUFFER1",
+      "CNC_CELL_1"
+    ],
+    "BUFFER1": [
+      "CNC_CELL_1",
+      "ASSEMBLY_CELL_1"
+    ],
+    "CNC_CELL_1": [
+      "BUFFER1",
+      "INSPECTION_CELL_1"
+    ],
+    "INSPECTION_CELL_1": [
+      "OUTPUT1",
+      "REJECT1"
+    ],
+    "ASSEMBLY_CELL_1": [
+      "INSPECTION_CELL_1",
+      "OUTPUT1"
+    ],
+    "OUTPUT1": [],
+    "REJECT1": []
+  },
+  "object_transformations": [
+    {
+      "action": "process",
+      "input": "RawPart",
+      "output": "MachinedPart"
+    },
+    {
+      "action": "inspect",
+      "input": "MachinedPart",
+      "pass_output": "FinishedPart",
+      "fail_output": "RejectedPart",
+      "rework_output": "MachinedPart"
+    },
+    {
+      "action": "assemble",
+      "inputs": [
+        "RawPart",
+        "MachinedPart"
+      ],
+      "output": "Assembly"
+    }
+  ],
+  "condition_types": [
+    "PASS",
+    "FAIL",
+    "REWORK"
+  ],
+  "inspection_rules": {
+    "valid_results": [
+      "PASS",
+      "FAIL",
+      "REWORK"
+    ],
+    "pass_destination": "OUTPUT1",
+    "fail_destination": "REJECT1",
+    "rework_destination": "BUFFER1",
+    "required_resource": "InspectionStation"
+  },
+  "assembly_rules": {
+    "required_resource": "RobotArm",
+    "required_location": "ASSEMBLY_CELL_1",
+    "minimum_input_parts": 2,
+    "output_type": "Assembly"
+  },
+  "ambiguity_rules": [
+    {
+      "rule": "missing_source",
+      "severity": "error"
+    },
+    {
+      "rule": "missing_destination",
+      "severity": "error"
+    },
+    {
+      "rule": "missing_object_type",
+      "severity": "error"
+    },
+    {
+      "rule": "missing_resource",
+      "severity": "error"
+    },
+    {
+      "rule": "unsupported_action",
+      "severity": "error"
+    }
+  ],
+  "validation_rules": [
+    "Resource must support requested action capability.",
+    "Action must be compatible with resource type.",
+    "Object type must be valid for action.",
+    "Source and destination must exist.",
+    "Location transition must be allowed.",
+    "Object state transition must be valid.",
+    "Inspection result must be PASS, FAIL, or REWORK.",
+    "Assembly requires at least two input parts."
+  ]
+}

@@ -1,0 +1,18 @@
+
+{
+  "workflow_id": "WF_002",
+  "status": "INVALID",
+  "tasks": [
+    {
+      "task_id": "T_1",
+      "action": "pick",
+      "object": "PART_001",
+      "object_type": "RawPart",
+      "source": "RACK_RAW_1",
+      "resource": "AMR1",
+      "resource_type": "RobotArm",
+      "predecessors": [],
+      "result": { "object_state": "HELD" }
+    }
+  ]
+}
